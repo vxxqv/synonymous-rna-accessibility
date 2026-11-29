@@ -38,6 +38,11 @@ jobs:
         run: python -B analysis/programme/interaction_certificates/replay.py --out work/ci-interaction-certificates
       - name: Replay exact observation prices and optional batches
         run: python -I -B analysis/programme/observation_cost/replay.py --out work/ci-observation-cost
+      - name: Fetch the frozen commits used by the provenance audit
+        run: |
+          git fetch --no-tags origin \
+            faa9bb248ef3969495f54504987f63d46dcad133 \
+            d186707a74a40e14a3ed9175337796d9de25c3dd
       - name: Independently replay frozen measured pilot
         run: python analysis/programme/retrospective/gill_result_independent.py --outdir work/ci-gill-independent
       - name: Check selective access and measurement calculations on synthetic inputs
